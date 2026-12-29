@@ -18,5 +18,8 @@
   },
   "author": "Cusssy",
   "license": "ISC",
-  "description": ""
+  "description": "",
+    "engines": {
+      "node": "22.x"
+  }
 }
