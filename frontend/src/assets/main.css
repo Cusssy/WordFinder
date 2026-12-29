@@ -1,0 +1,14 @@
+.back-button {
+    align-self: flex-start;
+    margin-bottom: 20px;
+    background-color: #f1f1f1;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: 500ms;
+}
+
+.back-button:hover {
+    background-color: #313131;
+    color: #bdbdbd;
+}

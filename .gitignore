@@ -1,0 +1,44 @@
+# Configuración local y copias descargadas
+.env
+.env.*
+!.env.example
+env
+env.*
+*.local
+*.download
+.vercel/
+.aws/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Node, Vite y cachés de modelos
+node_modules/
+.npm/
+.vite/
+.vite-temp/
+.cache/
+dist/
+dist-ssr/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+logs/
+*.log
+*.pid
+
+# Editores, sistema y copias temporales
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
