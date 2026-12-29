@@ -29,11 +29,10 @@ async function performSearch() {
         }
         
         const response = await axios.get(urls.search(query), config)
-
-        result.value = response.data
+        result.value = response.data.points
         length.value = result.value.length
     } catch (error) {
-        console.error(error)
+        console.log(error)
         result.value = []
     }
 }
@@ -48,7 +47,9 @@ function highlightSearchTerm(text, searchTerm) {
     return text.replace(regex, '<strong>$1</strong>');
 }
 
+
 </script>
+
 
 <template>
     <div class="search-container">
@@ -67,7 +68,9 @@ function highlightSearchTerm(text, searchTerm) {
                 <a class="clip-btn" :href="urls.clip(i.id)">Watch Clip</a>
                 <div style="display: flex; justify-content: space-between; width: 100%; font-size: 10px; margin-top: 10px;">
                     <span>id: {{ i.id }}</span>
+                    <span>similitud: {{ (i.score*100).toFixed(1) }}%</span>
                     <span>{{ i.payload.date }}</span>
+                    
                 </div>
             </div>
         </div>
@@ -76,6 +79,7 @@ function highlightSearchTerm(text, searchTerm) {
         </div>
     </div>
 </template>
+
 
 
 
