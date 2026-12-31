@@ -1,6 +1,9 @@
 import { connectToDB, getCollections, getVectorColection } from './dbmanager.js';
 import { getEmbedding } from './embeding.js';
 
+import { performance } from "node:perf_hooks";
+import { logger } from "./logger.js";
+
 
 
 //Cliente de conexión a la base de datos
@@ -66,8 +69,16 @@ export async function GetStreamerInfo(streamer) {
 
 
 export async function VectorSearch(query) {
-    // Ejemplo de búsqueda
-    let vectors = await getEmbedding(query); // obtiene el embedding de la consulta
+    const start = performance.now();
+
+    // Generación del embedding
+    const embeddingStart = performance.now();
+    const vectors = await getEmbedding(query);
+    const embeddingMs = performance.now() - embeddingStart;
+
+    // Consulta a Qdrant
+    const qdrantStart = performance.now();
+
     const result = await vectorClient.query("transcriptions", {
         prefetch: [
             {
@@ -86,6 +97,18 @@ export async function VectorSearch(query) {
         },
         limit: 100,
         with_payload: true
+    });
+
+    const qdrantMs = performance.now() - qdrantStart;
+    const totalMs = performance.now() - start;
+
+    logger.info({
+        event: "search.completed",
+        search_type: "hybrid",
+        embedding_ms: Math.round(embeddingMs),
+        qdrant_ms: Math.round(qdrantMs),
+        duration_ms: Math.round(totalMs),
+        results: result.points.length
     });
 
     return result;

@@ -6,7 +6,8 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "mongodb": "^7.10.1"
+    "mongodb": "^7.10.1",
+    "pino": "^10.4.0"
   },
   "name": "backend",
   "version": "1.0.0",
@@ -19,7 +20,7 @@
   "author": "Cusssy",
   "license": "ISC",
   "description": "",
-    "engines": {
-      "node": "22.x"
+  "engines": {
+    "node": "22.x"
   }
 }
