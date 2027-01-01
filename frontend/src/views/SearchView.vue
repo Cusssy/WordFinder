@@ -65,7 +65,7 @@ function highlightSearchTerm(text, searchTerm) {
             <div class="result" v-for="i in result" :key="i._id">
                 <h3>{{ i.payload.streamer }}</h3>
                 <p v-html="highlightSearchTerm(i.payload.texto, route.query.q)"></p>
-                <a class="clip-btn" :href="urls.clip(i.id)">Watch Clip</a>
+                <a class="clip-btn" :href="urls.clip(i.payload.streamer, i.payload.twitch_id)">Watch Clip</a>
                 <div style="display: flex; justify-content: space-between; width: 100%; font-size: 10px; margin-top: 10px;">
                     <span>id: {{ i.id }}</span>
                     <span>similitud: {{ (i.score*100).toFixed(1) }}%</span>
